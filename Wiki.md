@@ -1,4 +1,4 @@
-# Welcome to the Wiki for the **Forge Couple** extension!
+Welcome to the <ins>Wiki</ins> for the **<ins>Forge Couple</ins>** extension~
 
 ## Basic Usage
 **W.I.P**

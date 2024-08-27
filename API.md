@@ -1,4 +1,4 @@
-For [API](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API) usages, this Extension takes **<ins>7</ins>** parameters:
+For [API](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API) usages, this Extension takes ***<ins>seven</ins>*** parameters:
 
 ```js
 enable: Boolean = true
@@ -6,28 +6,35 @@ mode: String = "Basic" | "Advanced" | "Mask"
 separator: String = ""
 direction: String = "Horizontal" | "Vertical" | null
 background: String = "None" | "First Line" | "Last Line" | null
-background_weight: Number = 0.1 ~ 1.0 | null
-mapping: Array = list[list] | list[dict] | null
+background_weight: Number = 0.1 ~ 1.5 | null
+mapping: Array = Array[] | Object[] | null
 ```
 
-> To use the Extension with API, add the following example object to the **`alwayson_scripts`** entry of your payload
+> To use the Extension with API, add the following example object to the **`alwayson_scripts`** entry of your payload, and adjust the parameters as needed
 
-## Basic
+## Common Parameters
 
-Usage is basically the same as on the Webui
-- **direction** is required
-- If **background** is not set to `"None"`, then **background_weight** is also required
+- **enable** is always `true` ~~*(Otherwise why are you here)*~~
+- **mode** is always required
+- **separator**  is always required
+    - Can just pass in an empty string *(`""`)* to use the newline character
+
+## Basic Mode
+
+- **direction** is always required
+- **background** is always required
+    - **background_weight** is required if **background** is not set to `"None"`; otherwise can just be `null`
 - **mapping** can just be `null`
 
 <details>
-<summary>payload</summary>
+<summary>example payload</summary>
 
 ```json
 "forge couple": {
     "args": [
         true,
         "Basic",
-        "\n",
+        "",
         "Horizontal",
         "None",
         null,
@@ -38,33 +45,40 @@ Usage is basically the same as on the Webui
 
 </details>
 
-## Advanced
+## Advanced Mode
 
-Usage is basically the same as on the Webui
-- **direction**, **background**, **background_weight** can just be `null`
-- **mapping** is an array of array. Each array corresponds to a region, with 3 values: **x**, **y**, **weight**. The rules for the values are the same.
+- **direction** can just be `null`
+- **background** can just be `null`
+- **background_weight** can just be `null`
+- **mapping** is an array of array
+    - Each array corresponds to a region, with ***<ins>five</ins>*** values: **x1**, **x2**, **y1**, **y2**, and **weight**.
+    - Refer to `README` for the rules of the values
 
 <details>
-<summary>payload</summary>
+<summary>example payload</summary>
 
 ```json
 "forge couple": {
     "args": [
         true,
         "Advanced",
-        "\n",
+        "",
         null,
         null,
         null,
         [
             [
-                "0.00:0.50",
-                "0.00:1.00",
+                "0.0",
+                "0.5",
+                "0.0",
+                "1.0",
                 "1.0"
             ],
             [
-                "0.50:1.00",
-                "0.00:1.00",
+                "0.5",
+                "1.0",
+                "0.0",
+                "1.0",
                 "1.0"
             ]
         ]
@@ -76,23 +90,26 @@ Usage is basically the same as on the Webui
 
 ## Mask
 
-This is an API-only mode
 - **direction** can just be `null`
-- If **background** is not set to `"None"`, then **background_weight** is also required
-- **mapping** is an array of dictionary. Each dictionary corresponds to a region, with 2 values: **mask**, **weight**. The mask is a grayscale image, with white color meaning active while black color meaning inactive, encoded in base64.
+- **background** is always required
+    - **background_weight** is required if **background** is not set to `"None"`; otherwise can just be `null`
+- **mapping** is an array of dictionary
+    - Each dictionary corresponds to a region, with ***<ins>two</ins>*** key-value pairs: **mask** and **weight**
+    - The **mask** is a grayscale image where white color is active, encoded in `base64`
+    - The **weight** is a `float`
 
 <details>
-<summary>payload</summary>
+<summary>example payload</summary>
 
 ```json
 "forge couple": {
     "args": [
         true,
         "Mask",
-        "\n",
+        "",
         null,
-        "None",
-        null,
+        "First Line",
+        0.5,
         [
             {
                 "mask": "<mask in base64>",

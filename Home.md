@@ -1,10 +1,10 @@
 Welcome to the **Forge Couple** wiki!
 
-## Basic Usage
+## Basic Mode
 **W.I.P**
 
-## Advanced Usage
+## Advanced Mode
 **W.I.P**
 
-## Mask Usage
+## Mask Mode
 **W.I.P**

@@ -1,17 +1,21 @@
-For [API](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API) usages, this Extension takes <b><ins>10</ins></b> parameters:
+For [API](https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/API) usages, this Extension takes <b><ins>11</ins> + 6</b> parameters:
 
 ```js
 enable: Boolean = true
 disable_hr: Boolean = true | false
 mode: String = "Basic" | "Advanced" | "Mask"
-separator: String = "..."
-direction: String = "Horizontal" | "Vertical" | null
-background: String = "None" | "First Line" | "Last Line" | null
-background_weight: Number = 0.1 ~ 1.5 | null
-mapping: Array = Array[] | Object[] | null
-common_parser: String = "off" | "{ }" | "< >" | null
-common_debug: Boolean = true | false | null
+separator: String = "\n"
+direction: String = "Horizontal" | "Vertical"
+background: String = "None" | "First Line" | "Last Line"
+background_weight: Number = 0.1 ~ 1.5
+mapping: Array = Array[] | Object[]
+common_parser: String = "off" | "{ }" | "< >"
+common_debug: Boolean = true | false
+def_in_prompt: Boolean = true | false
+...
 ```
+
+> The last **6** parameters are for **Tile** Mode, just pass in `null`
 
 To use this Extension with API, add the following example object to the **`alwayson_scripts`** entry of your payload, and adjust the parameters as needed.
 
@@ -22,7 +26,7 @@ To use this Extension with API, add the following example object to the **`alway
 - **mode** is always required
 - **separator** is always required
     - Pass an empty string (`""`) to use the newline character
-- **common_parser** and **common_debug** can be ignored at the same time *(**ie.** only pass <b><ins>8</ins></b> parameters)* to use the default values *(`"{ }"`, `false`)*
+- **common_parser**, **common_debug**, and **def_in_prompt** are always required
 
 <br>
 
@@ -30,7 +34,7 @@ To use this Extension with API, add the following example object to the **`alway
 
 - **direction** is always required
 - **background** is always required
-- **background_weight** is required if **background** is not `"None"`; can just be `null` otherwise
+- **background_weight** is required if **background** is not `"None"`; can be `null` otherwise
 - **mapping** can just be `null`
 
 <details>
@@ -44,9 +48,18 @@ To use this Extension with API, add the following example object to the **`alway
         "Basic",
         "",
         "Horizontal",
-        "None",
+        "First Line",
+        0.5,
         null,
-        null
+        "{ }",
+        false,
+        true,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
     ]
 }
 ```
@@ -91,7 +104,16 @@ To use this Extension with API, add the following example object to the **`alway
                 1.0,
                 1.0
             ]
-        ]
+        ],
+        "{ }",
+        false,
+        true,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
     ]
 }
 ```
@@ -104,7 +126,7 @@ To use this Extension with API, add the following example object to the **`alway
 
 - **direction** can just be `null`
 - **background** is always required
-- **background_weight** is required if **background** is not `"None"`; can just be `null` otherwise
+- **background_weight** is required if **background** is not `"None"`; can be `null` otherwise
 - **mapping** is an array of dictionary
     - Each dictionary corresponds to a region, with <b><ins>2</ins></b> key-value pairs: **mask** and **weight**
     - The **mask** is a grayscale image where white color is active, encoded in `base64`
@@ -133,7 +155,16 @@ To use this Extension with API, add the following example object to the **`alway
                 "mask": "<mask in base64>",
                 "weight": 1.0
             }
-        ]
+        ],
+        "{ }",
+        false,
+        true,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
     ]
 }
 ```

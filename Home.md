@@ -8,3 +8,6 @@ Welcome to the **Forge Couple** wiki!
 
 ## Mask Mode
 **W.I.P**
+
+## Tile Mode
+**W.I.P**
